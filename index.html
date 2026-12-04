@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090c">
+  <meta name="description" content="Puff House — vapers con sabores que se quedan. Venta exclusiva para mayores de 18 años.">
+  <title>Puff House — Vapers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-intro">
+  <!-- Intro: negro, humo, aparece "Puff House" y viaja arriba a la izquierda -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro-bg"></div>
+    <canvas class="intro-smoke"></canvas>
+    <div class="intro-brand" id="introBrand"></div>
+  </div>
+
+  <div class="announcement">NUEVOS SABORES <span>✳</span> VENTA EXCLUSIVA PARA MAYORES DE 18 AÑOS</div>
+  <header class="header" id="top">
+    <a class="logo" href="#top" aria-label="Puff House inicio"><img class="logo-img" src="logo.png" alt="Puff House"></a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+    <nav class="nav">
+      <a href="#vapers">Vapers</a><a href="#universo">Puff House</a><a href="#experiencia">Experiencia</a>
+    </nav>
+    <button class="cart-trigger" aria-label="Abrir carrito">BOLSA <span class="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <canvas class="hero-smoke"></canvas>
+      <div class="hero-shade"></div>
+      <div class="hero-topline"><span>VAPERS · COLECCIÓN 2026</span><span>SOLO +18</span></div>
+      <div class="hero-content">
+        <p class="eyebrow rv">NO ES SOLO UN PUFF</p>
+        <h1 class="rv">Sabor que<br><em>se queda.</em></h1>
+        <div class="hero-bottom rv">
+          <p>Vapers con sabores intensos, en cajas<br>que dan ganas de abrir.</p>
+          <a class="circle-link" href="#vapers" aria-label="Ver vapers">↓</a>
+        </div>
+      </div>
+      <div class="hero-box" data-box="01" data-static></div>
+      <div class="hero-index">01 — 06</div>
+      <div class="hero-vertical">FLAVOR · CLOUD · REPEAT</div>
+    </section>
+
+    <section class="manifesto section-pad" id="universo">
+      <div class="section-kicker rv"><span>01 / NUESTRA ONDA</span><span>MÁS SABOR. MENOS VUELTAS.</span></div>
+      <div class="manifesto-grid">
+        <h2 class="rv">Un vaper<br>tiene que <em>sentirse.</em></h2>
+        <div class="manifesto-copy rv">
+          <p class="large-copy">Sabor real. Humo denso. Cero complicaciones.</p>
+          <p>En Puff House elegimos cada sabor para que se note desde la primera calada. Frutales y helados, en las líneas Ignite V40 y V35: todo en una caja pensada para que el producto sea el protagonista.</p>
+          <a class="text-link" href="#vapers">VER LOS VAPERS <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="editorial-story">
+        <div class="editorial-image rv from-left"><div class="mini-box" data-box="01"></div><span>01 / LOS SABORES</span></div>
+        <div class="editorial-text rv from-right">
+          <span class="story-kicker">ELEGÍ TU ONDA</span>
+          <h3>Cada sabor<br>tiene su <em>caja.</em></h3>
+          <p>Frutales que explotan y helados que congelan, en V40 y V35. Encontrá el que va con vos.</p>
+          <a class="text-link" href="#vapers">EXPLORAR SABORES <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="editorial-story reverse">
+        <div class="editorial-image rv from-right"><div class="mini-box" data-box="04"></div><span>02 / EL RITUAL</span></div>
+        <div class="editorial-text rv from-left">
+          <span class="story-kicker">UN MOMENTO PROPIO</span>
+          <h3>Abrí la caja,<br>sentí el <em>drop.</em></h3>
+          <p>Todo empieza con la caja. Girala, mirala de cerca y elegí el vaper que te quedás.</p>
+          <a class="text-link" href="#experiencia">DESCUBRÍ LA EXPERIENCIA <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="collection section-pad" id="vapers">
+      <div class="section-kicker rv"><span>02 / LA COLECCIÓN</span><span>CAJAS EN 3D</span></div>
+      <div class="collection-heading">
+        <h2 class="rv">Elegí tu<br><em>vaper.</em></h2>
+        <p class="rv">Seis sabores. Deslizá para ver cada caja<br>y tocala para ver todo el detalle.</p>
+      </div>
+      <div class="filters rv" role="group" aria-label="Filtrar vapers">
+        <button class="filter active" data-filter="all">TODOS <span>06</span></button>
+        <button class="filter" data-filter="v40">V40 · 4000 PUFFS</button>
+        <button class="filter" data-filter="v35">V35 · 3500 PUFFS</button>
+      </div>
+
+      <div class="showcase rv" id="showcase" aria-label="Carrusel de vapers">
+        <div class="stage" id="stage">
+          <div class="dial" id="dial" aria-hidden="true"></div>
+          <button class="carousel-arrow prev" type="button" aria-label="Vaper anterior">←</button>
+          <div class="vtrack" id="vtrack"></div>
+          <button class="carousel-arrow next" type="button" aria-label="Vaper siguiente">→</button>
+        </div>
+        <div class="showcase-title" aria-live="polite">
+          <p class="showcase-category"></p>
+          <h3 class="showcase-name"></h3>
+          <p class="showcase-hint">TOCÁ LA CAJA PARA VER MÁS</p>
+        </div>
+        <div class="carousel-pagination" id="dots" aria-label="Elegir vaper"></div>
+      </div>
+    </section>
+
+    <section class="campaign">
+      <canvas class="campaign-smoke"></canvas>
+      <div class="campaign-overlay"></div>
+      <div class="campaign-content rv"><span>03 / MÁS ALLÁ DEL PUFF</span><h2>Tu humo,<br>tu <em>firma.</em></h2><a href="#vapers" class="light-button">ELEGIR MI VAPER <span>↗</span></a></div>
+    </section>
+
+    <section class="experience section-pad" id="experiencia">
+      <div class="section-kicker rv"><span>04 / EL DETALLE IMPORTA</span><span>HECHO PARA REPETIR</span></div>
+      <div class="experience-grid">
+        <div class="experience-intro"><h2 class="rv">Una experiencia<br><em>distinta.</em></h2><p class="rv">Elegir un vaper es elegir cómo querés pasar el momento. Te ayudamos a encontrar el tuyo.</p></div>
+        <div class="experience-list">
+          <div class="experience-item rv"><span>01</span><div><h3>Sabores intensos</h3><p>Perfiles pensados para que se noten de principio a fin.</p></div><b>↗</b></div>
+          <div class="experience-item rv"><span>02</span><div><h3>Cajas con diseño</h3><p>Cada sabor tiene su propia caja, colores y personalidad.</p></div><b>↗</b></div>
+          <div class="experience-item rv"><span>03</span><div><h3>Atención cercana</h3><p>Una compra clara, rápida y sin complicaciones.</p></div><b>↗</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <p class="eyebrow rv">NUEVOS DROPS, PRIMERO PARA VOS</p><h2 class="rv">Entrá a la<br><em>nube.</em></h2>
+      <form id="newsletterForm" class="rv"><label class="sr-only" for="email">Tu email</label><input id="email" type="email" placeholder="Tu dirección de email" required><button type="submit">UNIRME ↗</button></form>
+      <p class="newsletter-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="logo footer-logo rv" href="#top"><img class="logo-img" src="logo.png" alt="Puff House"></a>
+    <p class="rv">FLAVOR · CLOUD · REPEAT.</p>
+    <p class="legal rv">Venta exclusiva para mayores de 18 años. Los vapers contienen nicotina, una sustancia altamente adictiva.</p>
+    <div class="footer-bottom"><span>© 2026 PUFF HOUSE</span><a href="#top">VOLVER ARRIBA ↑</a><span>ARGENTINA</span></div>
+  </footer>
+
+  <div class="cart-backdrop"></div>
+  <aside class="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer-head"><h2>Tu bolsa <span class="cart-count">0</span></h2><button class="close-cart" aria-label="Cerrar carrito">×</button></div>
+    <div class="cart-items"><p class="empty-cart">Tu bolsa está esperando un nuevo sabor.</p></div>
+    <div class="cart-footer"><div><span>Subtotal</span><strong class="cart-total">$ 0</strong></div><button class="checkout-button">CONTINUAR <span>↗</span></button><small>Demo: todavía no se procesan pagos.</small></div>
+  </aside>
+
+  <div class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="product-modal">
+      <button class="modal-close" aria-label="Cerrar">×</button>
+      <div class="modal-visual">
+        <span class="modal-visual-kicker">PUFF HOUSE / LA CAJA</span>
+        <div class="modal-box-mount" id="modalMount"></div>
+        <span class="modal-visual-foot">ARRASTRÁ PARA GIRAR</span>
+      </div>
+      <div class="modal-info">
+        <span class="modal-number"></span>
+        <p class="modal-category"></p>
+        <h2></h2>
+        <p class="modal-description"></p>
+        <div class="scent-notes"><span>PERFIL DE SABOR</span><p class="modal-notes"></p></div>
+        <ul class="modal-specs"></ul>
+        <div class="modal-purchase"><strong class="modal-price"></strong><button class="modal-buy">COMPRAR AHORA <span>↗</span></button><button class="modal-add">AGREGAR A LA BOLSA <span>＋</span></button></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
