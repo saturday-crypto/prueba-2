@@ -314,10 +314,6 @@ em{font-style:italic;font-weight:inherit;color:var(--acc)}
  .modal-visual{min-height:340px}
  .modal-box-mount{min-height:330px;--u:1.1px}
 }
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
- .js-enabled .rv{opacity:1;transform:none;filter:none}
-}
 
 /* ---------- Cara frontal: diseño de la caja Ignite ---------- */
 .f-front{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;background:#0a0a0c;color:#fff}
@@ -370,3 +366,6 @@ em{font-style:italic;font-weight:inherit;color:var(--acc)}
 .modal-add:hover{background:var(--ink);color:#09090c}
 @media(max-width:1024px){.modal-info{--ix:28px;--ib:30px}}
 @media(max-width:700px){.modal-info{--ix:22px;--ib:22px}}
+
+.vslide.moving .vbox-cube{animation:boxCross .95s cubic-bezier(.2,.75,.2,1)}
+@keyframes boxCross{from{transform:rotateX(-7deg) rotateY(calc(var(--dir,1)*-150deg))}to{transform:rotateX(-7deg) rotateY(var(--yaw,0deg))}}

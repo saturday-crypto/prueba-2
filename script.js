@@ -71,7 +71,7 @@ function createSmoke(canvas, o = {}) {
   return api;
 }
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = false; // las animaciones se muestran siempre
 
 /* Humo ambiente (hero y campaña): solo corre cuando se ve */
 [[".hero-smoke", { rate: .5, alpha: .2, source: "bottom", tint: [190, 160, 255] }],
@@ -296,13 +296,14 @@ function go(i, animate = true) {
 }
 // Animación de la caja que llega al centro: gira y "salta" un poco
 function arrive(dir) {
-  slides.forEach(s => s.classList.remove("arrive"));
-  const s = slides.find(x => x.classList.contains("pos-0"));
-  if (!s) return;
-  s.style.setProperty("--dir", dir);
-  void s.offsetWidth;
-  s.classList.add("arrive");
-  setTimeout(() => s.classList.remove("arrive"), 1100);
+  slides.forEach(s => s.classList.remove("arrive", "moving"));
+  void track.offsetWidth;
+  slides.forEach(s => {
+    if (s.classList.contains("filtered-out") || s.classList.contains("pos-hide")) return;
+    s.style.setProperty("--dir", dir);
+    s.classList.add(s.classList.contains("pos-0") ? "arrive" : "moving");
+  });
+  setTimeout(() => slides.forEach(s => s.classList.remove("arrive", "moving")), 1100);
 }
 document.querySelector(".carousel-arrow.prev").addEventListener("click", () => go(pos - 1));
 document.querySelector(".carousel-arrow.next").addEventListener("click", () => go(pos + 1));
@@ -416,5 +417,38 @@ nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.c
   });
   const io = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); o.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -40px 0px" });
   els.forEach(el => io.observe(el));
+})();
+/* =========================================================
+   Al tocar un link interno (Explorar sabores, etc.) la página baja sola
+   ========================================================= */
+(() => {
+  const root = document.documentElement;
+  let raf = 0;
+  function stop() { cancelAnimationFrame(raf); root.style.scrollBehavior = ""; }
+  ["wheel", "touchstart", "keydown"].forEach(ev => window.addEventListener(ev, stop, { passive: true }));
+  function scrollToY(y, ms) {
+    cancelAnimationFrame(raf);
+    const from = window.pageYOffset, dist = y - from;
+    if (Math.abs(dist) < 2) return;
+    root.style.scrollBehavior = "auto";
+    const t0 = performance.now();
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    (function step(now) {
+      const k = Math.min(1, (now - t0) / ms);
+      window.scrollTo(0, from + dist * ease(k));
+      if (k < 1) raf = requestAnimationFrame(step); else root.style.scrollBehavior = "";
+    })(t0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const id = a.getAttribute("href");
+    if (id.length < 2) return;
+    const target = document.querySelector(id);
+    if (!target && id !== "#top") return;
+    e.preventDefault();
+    const header = document.querySelector(".header");
+    const hh = header ? header.offsetHeight : 0;
+    const y = id === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - hh);
+    scrollToY(y, Math.min(1500, 700 + Math.abs(y - window.pageYOffset) * .25));
+  }));
 })();
 renderCart();
