@@ -4,8 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#09090c">
-  <meta name="description" content="Puff House — vapers con sabores que se quedan. Venta exclusiva para mayores de 18 años.">
-  <title>Puff House — Vapers</title>
+  <meta name="description" content="Puff House: vapers con sabores intensos y cajas con diseño. Elegí tu sabor y pedilo por WhatsApp en Argentina. Venta exclusiva para mayores de 18 años.">
+  <title>Puff House — Vapers con sabores intensos | Argentina</title>
+  <meta name="robots" content="index,follow">
+  <meta name="author" content="Puff House">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Puff House">
+  <meta property="og:title" content="Puff House — Vapers con sabores intensos">
+  <meta property="og:description" content="Elegí tu sabor y pedilo por WhatsApp. Venta exclusiva para mayores de 18 años.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Puff House — Vapers con sabores intensos">
+  <meta name="twitter:description" content="Elegí tu sabor y pedilo por WhatsApp. Venta exclusiva para mayores de 18 años.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"Puff House","description":"Vapers con sabores intensos. Venta exclusiva para mayores de 18 años.","telephone":"+5493813929798","areaServed":{"@type":"Country","name":"Argentina"},"availableLanguage":"es"}</script>
+  <link rel="preload" as="image" href="logo.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
@@ -21,10 +35,10 @@
 
   <div class="announcement">NUEVOS SABORES <span>✳</span> VENTA EXCLUSIVA PARA MAYORES DE 18 AÑOS</div>
   <header class="header" id="top">
-    <a class="logo" href="#top" aria-label="Puff House inicio"><img class="logo-img" src="logo.png" alt="Puff House"></a>
+    <a class="logo" href="#top" aria-label="Puff House inicio"><img class="logo-img" src="logo.webp" width="760" height="463" alt="Puff House" decoding="async"></a>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
     <nav class="nav">
-      <a href="#vapers">Vapers</a><a href="#universo">Puff House</a><a href="#experiencia">Experiencia</a>
+      <a href="#vapers">Vapers</a><a href="#universo">Puff House</a><a href="#experiencia">Experiencia</a><a href="#contacto">Contacto</a>
     </nav>
     <button class="cart-trigger" aria-label="Abrir carrito">BOLSA <span class="cart-count">0</span></button>
   </header>
@@ -125,6 +139,20 @@
       </div>
     </section>
 
+    <section class="contact section-pad" id="contacto">
+      <div class="section-kicker rv"><span>05 / CONTACTO</span><span>TE RESPONDEMOS POR WHATSAPP</span></div>
+      <div class="experience-grid">
+        <div class="experience-intro"><h2 class="rv">Escribinos<br><em>nomás.</em></h2><p class="rv">Consultas, stock o cómo comprar. Dejanos tu mensaje y te respondemos por WhatsApp.</p></div>
+        <form class="contact-form rv" id="contactForm">
+          <label for="cName">TU NOMBRE</label>
+          <input id="cName" type="text" autocomplete="name" placeholder="Cómo te llamás" required>
+          <label for="cMsg">TU MENSAJE</label>
+          <textarea id="cMsg" rows="4" placeholder="¿En qué te ayudamos?" required></textarea>
+          <button type="submit">ENVIAR POR WHATSAPP <span>↗</span></button>
+        </form>
+      </div>
+    </section>
+
     <section class="newsletter">
       <p class="eyebrow rv">NUEVOS DROPS, PRIMERO PARA VOS</p><h2 class="rv">Entrá a la<br><em>nube.</em></h2>
       <form id="newsletterForm" class="rv"><label class="sr-only" for="email">Tu email</label><input id="email" type="email" placeholder="Tu dirección de email" required><button type="submit">UNIRME ↗</button></form>
@@ -133,7 +161,7 @@
   </main>
 
   <footer class="footer">
-    <a class="logo footer-logo rv" href="#top"><img class="logo-img" src="logo.png" alt="Puff House"></a>
+    <a class="logo footer-logo rv" href="#top"><img class="logo-img" src="logo.webp" width="760" height="463" alt="Puff House" decoding="async"></a>
     <p class="rv">FLAVOR · CLOUD · REPEAT.</p>
     <p class="legal rv">Venta exclusiva para mayores de 18 años. Los vapers contienen nicotina, una sustancia altamente adictiva.</p>
     <div class="footer-bottom"><span>© 2026 PUFF HOUSE</span><a href="#top">VOLVER ARRIBA ↑</a><span>ARGENTINA</span></div>
@@ -143,7 +171,7 @@
   <aside class="cart-drawer" aria-label="Carrito de compras" aria-hidden="true">
     <div class="drawer-head"><h2>Tu bolsa <span class="cart-count">0</span></h2><button class="close-cart" aria-label="Cerrar carrito">×</button></div>
     <div class="cart-items"><p class="empty-cart">Tu bolsa está esperando un nuevo sabor.</p></div>
-    <div class="cart-footer"><div><span>Subtotal</span><strong class="cart-total">$ 0</strong></div><button class="checkout-button">CONTINUAR <span>↗</span></button><small>Demo: todavía no se procesan pagos.</small></div>
+    <div class="cart-footer"><div><span>Subtotal</span><strong class="cart-total">$ 0</strong></div><div class="pay-methods" role="radiogroup" aria-label="Forma de pago"><span class="pay-label">FORMA DE PAGO</span><div class="pay-options"><button type="button" class="pay-option active" data-pay="transferencia" role="radio" aria-checked="true">TRANSFERENCIA</button><button type="button" class="pay-option" data-pay="efectivo" role="radio" aria-checked="false">EFECTIVO</button></div><p class="pay-info"></p></div><button class="checkout-button">PEDIR POR WHATSAPP <span>↗</span></button><small>Se abre WhatsApp con tu pedido para coordinar el pago y la entrega.</small></div>
   </aside>
 
   <div class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">

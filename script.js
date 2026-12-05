@@ -96,7 +96,7 @@ const reduceMotion = false; // las animaciones se muestran siempre
   const finishNow = () => { intro.classList.add("is-done"); document.body.classList.remove("is-intro"); headerLogo.classList.remove("logo-hidden"); };
   if (reduceMotion) { finishNow(); return; }
 
-  brand.innerHTML = '<img class="intro-logo" src="logo.png" alt="Puff House">';
+  brand.innerHTML = '<img class="intro-logo" src="logo.webp" alt="Puff House">';
 
   const smoke = createSmoke(intro.querySelector(".intro-smoke"), { rate: 0, alpha: .12, source: "center", size: .75, tint: [190, 180, 225] });
   smoke.start();
@@ -245,7 +245,51 @@ document.querySelector(".cart-items").addEventListener("click", e => {
   if (q) { const it = cart.find(x => x.id === q.dataset.qty); it.qty += Number(q.dataset.change); if (it.qty <= 0) cart = cart.filter(x => x !== it); renderCart(); }
   if (r) { cart = cart.filter(x => x.id !== r.dataset.remove); renderCart(); }
 });
-document.querySelector(".checkout-button").addEventListener("click", () => notify("Demo: todavía no se procesan pagos."));
+/* =========================================================
+   Pago: transferencia o efectivo, y el pedido se envía por WhatsApp
+   ========================================================= */
+const WA_NUMBER = "5493813929798";
+const PAY_ALIAS = "thiago.vap21";
+let payMethod = "transferencia";
+const payInfo = document.querySelector(".pay-info");
+function renderPay() {
+  document.querySelectorAll(".pay-option").forEach(b => {
+    const on = b.dataset.pay === payMethod;
+    b.classList.toggle("active", on); b.setAttribute("aria-checked", on);
+  });
+  payInfo.innerHTML = payMethod === "transferencia"
+    ? 'Alias: <button type="button" class="pay-alias" title="Copiar alias">' + PAY_ALIAS + '</button> · tocá para copiar'
+    : "Coordinamos por WhatsApp cómo y cuándo pagás en efectivo.";
+}
+document.querySelectorAll(".pay-option").forEach(b => b.addEventListener("click", () => { payMethod = b.dataset.pay; renderPay(); }));
+payInfo.addEventListener("click", e => {
+  if (!e.target.classList.contains("pay-alias")) return;
+  try { navigator.clipboard.writeText(PAY_ALIAS).then(() => notify("Alias copiado"), () => notify("Alias: " + PAY_ALIAS)); }
+  catch (err) { notify("Alias: " + PAY_ALIAS); }
+});
+renderPay();
+document.querySelector(".checkout-button").addEventListener("click", () => {
+  if (!cart.length) { notify("Tu bolsa está vacía"); return; }
+  const lines = cart.map(x => "• " + x.qty + " x " + products[x.id].name + " (" + products[x.id].brand + ") — " + money(products[x.id].price * x.qty));
+  const total = money(cart.reduce((s, x) => s + products[x.id].price * x.qty, 0));
+  const pago = payMethod === "transferencia" ? "Transferencia (alias " + PAY_ALIAS + ")" : "Efectivo";
+  const msg = "Hola Puff House! Quiero hacer este pedido:\n\n" + lines.join("\n") + "\n\nTotal: " + total + "\nForma de pago: " + pago;
+  const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  const w = window.open(url, "_blank");
+  if (!w) window.location.href = url;
+});
+
+/* Formulario de contacto: el mensaje se envía por WhatsApp */
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("cName").value.trim();
+  const text = document.getElementById("cMsg").value.trim();
+  if (!name || !text) return;
+  const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent("Hola Puff House! Soy " + name + ".\n\n" + text);
+  const w = window.open(url, "_blank");
+  if (!w) window.location.href = url;
+  e.target.reset();
+});
 
 /* =========================================================
    Carrusel de cajas 3D
